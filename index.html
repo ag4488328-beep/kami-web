@@ -400,7 +400,6 @@ footer .credits a{color:#9fb0c9}
   </div>
 </footer>
 
-<div class="ph" id="ph"><b>Falta tu número de WhatsApp</b>Cuando me lo pases, todos los botones abren tu chat.</div>
 <button class="float js-wa" type="button" aria-label="Escribir por WhatsApp" data-msg="Hola, vi tu página de Kami Web y quiero cotizar una página para mi negocio."><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa" fill="#fff"/></svg></button>
 <div class="toast" id="toast" role="status"></div>
 
@@ -487,7 +486,6 @@ footer .credits a{color:#9fb0c9}
   };
 
   if (WHATSAPP) {
-    $('#ph').remove();
     document.querySelectorAll('a.js-wa').forEach(a => { a.href = waUrl(a.dataset.msg); a.target = '_blank'; a.rel = 'noopener'; });
   } else {
     document.querySelectorAll('.js-wa').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.msg); }));
