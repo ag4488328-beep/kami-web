@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ag4488328-beep.github.io/kami-web/sitemap.xml
