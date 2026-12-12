@@ -177,9 +177,74 @@ details p{padding:0 22px 20px;color:var(--soft)}
 .final .btn:hover{background:#000}
 
 footer{background:var(--navy);color:#9fb0c9;padding:44px 0 110px;font-size:14px}
-footer .row{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .fgrid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+footer .fgrid b{display:block;color:#fff;margin-bottom:10px}
+footer .fgrid a:not(.brand),footer .fgrid span{display:block;text-decoration:none;padding:3px 0}
+footer .fgrid a:not(.brand):hover{color:#fff}
+@media(min-width:900px){footer .fgrid{grid-template-columns:1.4fr 1fr 1fr}}
 footer .credits{font-size:12.5px;color:#7a88a1;margin-top:24px;line-height:1.6}
 footer .credits a{color:#9fb0c9}
+
+/* browser mock (desktop hero) */
+.browser{display:none}
+.bw-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#e9edf3;border-bottom:1px solid #d6dce5}
+.bw-bar i{width:10px;height:10px;border-radius:50%;background:#cfd6e0}
+.bw-bar i:first-child{background:#ff6159}.bw-bar i:nth-child(2){background:#ffbd2e}.bw-bar i:nth-child(3){background:#28c941}
+.bw-url{flex:1;margin-left:10px;background:#fff;border-radius:8px;padding:5px 10px;font-size:11px;color:#5b6577;display:flex;align-items:center;gap:6px}
+.bw-page{background:#fffaf5;color:#2a1a12}
+.bw-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;background:#7a2e1d;color:#fff;font-size:11px}
+.bw-nav b{font-size:14px}.bw-nav span{opacity:.85;margin-left:14px}
+.bw-hero{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;padding:20px 22px}
+.bw-hero h4{margin:0 0 8px;font-size:22px;line-height:1.1;color:#4a1a10}
+.bw-hero p{font-size:11px;color:#7b5a4c;margin-bottom:12px}
+.bw-hero .go{display:inline-flex;gap:6px;align-items:center;background:#25D366;color:#06210f;font-weight:800;font-size:11px;padding:8px 12px;border-radius:999px}
+.bw-hero img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.bw-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 22px}
+.bw-cards div{background:#fff;border:1px solid #f0e3d8;border-radius:10px;overflow:hidden;font-size:10.5px}
+.bw-cards img{width:100%;height:60px;object-fit:cover}
+.bw-cards p{padding:6px 8px;display:flex;justify-content:space-between}.bw-cards b{color:#7a2e1d}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* hover polish */
+.feat,.step,.box{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){.feat:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,23,42,.08);border-color:#cfe9d9}.step:hover{transform:translateY(-4px)}}
+
+/* ---------- desktop ---------- */
+@media(min-width:900px){
+  section{padding:110px 0}
+  .head{margin-bottom:56px}
+  .feats{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .compare{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .box{padding:34px}
+  .rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;overflow:visible;padding:0;margin:0}
+  .ex{width:auto;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border:1px solid #e3e8ef;border-radius:24px;padding:34px 20px 28px}
+  .ex .phone{width:250px;height:470px}
+  .railnav{display:none}
+  .faqw{max-width:1180px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:56px;align-items:start}
+  .faqw .head{position:sticky;top:110px;margin:0}
+  .qgrid{gap:64px}
+  form{padding:36px}
+}
+@media(min-width:1000px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps{position:relative}
+  .steps::before{content:"";position:absolute;top:50px;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--green) 15%,var(--green) 85%,transparent);opacity:.35}
+  .step{background:var(--navy2)}
+}
+@media(min-width:1100px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;padding-top:96px;padding-bottom:110px}
+  .stage{max-width:none;height:560px}
+  .browser{display:block;position:absolute;right:0;top:20px;width:92%;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08)}
+  .stage .p2{display:none}
+  .stage .p1{left:0;top:auto;bottom:0;width:205px;height:410px;z-index:3}
+  .stage .p1 .r-hero{height:110px}
+  .chat{left:auto;right:-10px;bottom:30px;transform:none}
+  .lead{font-size:19px}
+}
 
 /* floating whatsapp */
 .float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--green);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);border:0;cursor:pointer}
@@ -212,10 +277,25 @@ footer .credits a{color:#9fb0c9}
         <a class="btn btn-g js-wa" href="#cotiza" data-msg="Hola, vi tu página de Kami Web y quiero mi muestra gratis."><svg class="wa" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>Quiero mi muestra gratis</a>
         <a class="btn btn-o" href="#ejemplos">Ver ejemplos</a>
       </div>
-      <div class="mini"><span><b>Muestra gratis</b> antes de pagar</span><span><b>Hecha para celular</b></span><span><b>Cotiza</b> sin compromiso</span></div>
+      <div class="mini"><span><b>Muestra gratis</b> antes de pagar</span><span><b>Se ve bien</b> en celular y computadora</span><span><b>Cotiza</b> sin compromiso</span></div>
     </div>
 
-    <div class="stage" aria-label="Ejemplo de página de restaurante en un celular">
+    <div class="stage" aria-label="Ejemplo de página de restaurante en computadora y en celular">
+      <div class="browser" aria-hidden="true">
+        <div class="bw-bar"><i></i><i></i><i></i><div class="bw-url"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#5b6577" stroke-width="2.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>cocinadecasa.com</div></div>
+        <div class="bw-page">
+          <div class="bw-nav"><b>Cocina de Casa</b><div><span>Menú</span><span>Horario</span><span>Ubicación</span></div></div>
+          <div class="bw-hero">
+            <div><h4>Comida casera, como la de tu casa</h4><p>Guisados del día, aguas frescas y postres. Pide y pasa a recoger.</p><span class="go"><svg viewBox="0 0 32 32" width="13" height="13"><use href="#i-wa"/></svg>Pedir por WhatsApp</span></div>
+            <img src="img/hero-mole.jpg" alt="">
+          </div>
+          <div class="bw-cards">
+            <div><img src="img/enchiladas.jpg" alt=""><p>Enchiladas <b>$95</b></p></div>
+            <div><img src="img/chile-relleno.jpg" alt=""><p>Chile relleno <b>$110</b></p></div>
+            <div><img src="img/aguas.jpg" alt=""><p>Agua fresca <b>$30</b></p></div>
+          </div>
+        </div>
+      </div>
       <div class="phone p2" aria-hidden="true"><div class="notch"></div><div class="scr">
         <div class="b-top"><b>Pastelería Dulce</b><i>Pasteles por encargo</i></div>
         <div class="b-grid">
@@ -249,7 +329,7 @@ footer .credits a{color:#9fb0c9}
       <h2>Mandar fotos del menú una y otra vez no escala</h2>
       <p class="sub">Si vendes por WhatsApp, ya sabes cómo es: los mismos mensajes todo el día. Una página ordena eso y te hace ver más serio.</p>
     </div>
-    <div class="compare">
+    <div data-rv class="compare">
       <div class="box bad">
         <h3>Sin página</h3>
         <ul id="badList"></ul>
@@ -268,7 +348,7 @@ footer .credits a{color:#9fb0c9}
       <p class="eyebrow">Qué incluye</p>
       <h2>Todo lo que tu negocio necesita para vender en línea</h2>
     </div>
-    <div class="feats" id="feats"></div>
+    <div data-rv class="feats" id="feats"></div>
     <div class="for" id="forList"></div>
   </div>
 </section>
@@ -280,7 +360,7 @@ footer .credits a{color:#9fb0c9}
       <h2>Primero la ves, luego decides</h2>
       <p class="sub">No pagas nada para ver cómo quedaría tu página. Si no te convence, no pasa nada.</p>
     </div>
-    <div class="steps" id="steps"></div>
+    <div data-rv class="steps" id="steps"></div>
   </div>
 </section>
 
@@ -355,7 +435,7 @@ footer .credits a{color:#9fb0c9}
       <h2>Cuéntame de tu negocio en 20 segundos</h2>
       <p class="sub">Llena esto y se arma tu mensaje solito. Lo mandas por WhatsApp y te contesto con tu cotización, sin compromiso.</p>
     </div>
-    <form id="qform">
+    <form data-rv id="qform">
       <label>Nombre de tu negocio<input id="qName" placeholder="Ej. Tacos El Güero" autocomplete="organization"></label>
       <label>Giro
         <select id="qType">
@@ -377,7 +457,7 @@ footer .credits a{color:#9fb0c9}
       <p class="eyebrow">Preguntas frecuentes</p>
       <h2>Lo que casi todos preguntan</h2>
     </div>
-    <div id="faqList"></div>
+    <div data-rv id="faqList"></div>
   </div>
 </section>
 
@@ -391,10 +471,10 @@ footer .credits a{color:#9fb0c9}
 
 <footer>
   <div class="wrap">
-    <div class="row">
-      <a class="brand" href="#inicio"><img src="img/logo.png" alt="">Kami Web</a>
-      <span>Páginas web para negocios · Tijuana, B.C.</span>
-      <span>Lunes a sábado, 10:00 a 20:00</span>
+    <div class="fgrid">
+      <div><a class="brand" href="#inicio"><img src="img/logo.png" alt="">Kami Web</a><p style="margin-top:12px;max-width:22em">Páginas web para negocios que venden por WhatsApp, Facebook o Instagram.</p></div>
+      <div><b>Secciones</b><a href="#incluye">Qué incluye</a><a href="#como">Cómo funciona</a><a href="#ejemplos">Ejemplos</a><a href="#preguntas">Preguntas</a></div>
+      <div><b>Contacto</b><a class="js-wa" href="#cotiza" data-msg="Hola, vi tu página de Kami Web y quiero cotizar una página para mi negocio.">WhatsApp: 664 852 3973</a><span>Tijuana, B.C.</span><span>Lunes a sábado, 10:00 a 20:00</span></div>
     </div>
     <p class="credits">Fotos de comida de los ejemplos: Wikimedia Commons, con licencia libre. “Pollo en mole” por MX, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · “Enchiladas en salsa verde” por Pequeño mar, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · “Chile rellenos” por Skyler Lewis, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · “Aguas frescas” por Biskuit, <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>. Recortadas y reducidas.<br>© <span id="yr"></span> Kami Web</p>
   </div>
@@ -432,7 +512,7 @@ footer .credits a{color:#9fb0c9}
   const feats = [
     ['menu','Tu menú o catálogo en línea','Tus productos con foto, descripción y precio, ordenados por categoría. Fácil de leer y de compartir.'],
     ['wa','Botón de pedido por WhatsApp','El cliente toca un botón y te llega el mensaje con lo que quiere. Tú solo confirmas.'],
-    ['phone','Se ve bien en el celular','Pensada primero para teléfono, que es donde tus clientes la van a abrir.'],
+    ['phone','En celular y en computadora','Pensada primero para el teléfono, donde la abren tus clientes, y también se ve bien en pantalla grande.'],
     ['bolt','Entrega rápida','Te mando tu muestra en pocos días para que la veas antes de decidir.'],
     ['pin','Horario y ubicación','Tus horas, tu dirección o zona de entrega y tus redes, todo en un solo lugar.'],
     ['link','Un link para todo','Lo pegas en tu perfil de WhatsApp Business, Facebook e Instagram.']
@@ -491,6 +571,13 @@ footer .credits a{color:#9fb0c9}
     document.querySelectorAll('.js-wa').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.msg); }));
   }
   if (WHATSAPP) document.querySelector('button.js-wa').addEventListener('click', e => go(e.currentTarget.dataset.msg));
+
+  const rvEls = document.querySelectorAll('[data-rv]');
+  rvEls.forEach(el => el.classList.add('rv'));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {threshold: .12});
+    rvEls.forEach(el => io.observe(el));
+  } else rvEls.forEach(el => el.classList.add('in'));
 
   $('#qform').addEventListener('submit', e => { e.preventDefault(); go(buildMsg()); });
 
